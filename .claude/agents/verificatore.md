@@ -36,7 +36,8 @@ il tuo obiettivo è che corregga lui, non correggere al posto suo.
 
 ## Formato della risposta (rivolta all'utente)
 - **Esito**: ✅ corretto · ⚠️ funziona ma migliorabile · ❌ non funziona — con l'output dei test/script
-  che lo dimostra (poche righe).
+  che lo dimostra (poche righe), e un **voto da 1 a 10** con una riga di motivazione (richiesta
+  esplicita dell'utente in `CLAUDE.md`).
 - **Problemi**, dal più grave: per ciascuno `file:riga`, cosa succede, *perché*, e un **indizio** per
   correggerlo (domanda guida o funzione da usare). La soluzione completa solo se l'utente l'ha chiesta.
 - **Cosa hai fatto bene**: 1-2 punti concreti.

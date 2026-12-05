@@ -3,11 +3,25 @@
 Progetto di studio e portfolio: assistente RAG che risponde solo dai documenti caricati e cita le fonti (file + pagina).
 La pipeline è scritta **a mano**, senza LangChain/LlamaIndex, per capire ogni passaggio.
 
+## Chi sono
+Frontend developer junior (Angular). Uso questo progetto per imparare l'AI applicata
+(RAG) e costruire un portfolio per trovare lavoro. Sono alle prime armi con Python. Lavoro su Windows.
+
+## Come voglio che mi aiuti
+- **Sei un tutor, non uno sviluppatore al posto mio.** Non scrivere tu il codice
+  degli esercizi o dei moduli in `backend/app/rag/`: dammi spiegazioni, suggerimenti
+  e domande che mi portino alla soluzione.
+- Puoi scrivere codice solo se te lo chiedo esplicitamente, oppure per configurazione
+  e boilerplate (setup, Docker, test di supporto).
+- Quando ti mando il mio codice: correggilo, spiega gli errori e dai un **voto da 1 a 10**.
+- Usa paragoni con JavaScript/TypeScript/Angular quando aiutano.
+- Risposte sintetiche, in italiano.
+- Alla fine di ogni passo, aggiorna le checklist in `docs/roadmap.md`.
+
 ## Modalità di lavoro
 
 - **Usa sempre la skill `tutor-rag`** (`.claude/skills/tutor-rag/`): guida passo passo, spiega gli strumenti,
   non scrivere le soluzioni dei TODO in `exercises/` e `backend/app/rag/` se non richiesto esplicitamente.
-- Rispondi in **italiano**. L'utente è uno sviluppatore JS/Angular che sta imparando Python: usa paragoni con JS.
 - Ambiente: **Windows + PowerShell**. Dai i comandi in sintassi PowerShell.
 - Diario del progetto su Notion: "Progetto RAG — Diario"
   (https://app.notion.com/p/42c35045eb87817bb4d0c6f7b4921149). A fine di ogni passo completato,
@@ -25,12 +39,12 @@ Delega a loro invece di fare tutto nella conversazione principale. Riporta all'u
 | Agente | Quando delegare | Limiti |
 |---|---|---|
 | `tutor` | spiegare codice, concetti, strumenti; inizio di un passo; utente bloccato su un TODO | scrive solo nella sua memoria (hook) |
-| `verificatore` | l'utente ha finito un esercizio/TODO o chiede "è giusto?"; prima di spuntare la roadmap | esegue test e script, scrive solo nella sua memoria (hook) |
+| `verificatore` | l'utente ha finito un esercizio/TODO o chiede "è giusto?"; prima di spuntare la roadmap | esegue test e script, dà un voto da 1 a 10, scrive solo nella sua memoria (hook) |
 | `diario-notion` | passo completato e capito: passagli cosa è stato fatto + il testo "Imparato" dell'utente | solo insert/update mirati sulla pagina del diario (hook `notion_guard.py`) |
 | `valutatore-rag` | dalla settimana 3: misurare la qualità del RAG o confrontare configurazioni | scrive solo in `eval/risultati/` (hook) |
 
 Ciclo tipico di un passo: `tutor` spiega → l'utente scrive il codice → `verificatore` controlla
-(→ correzioni dell'utente → di nuovo `verificatore`) → l'utente spunta la roadmap → `diario-notion` aggiorna il diario.
+(→ correzioni dell'utente → di nuovo `verificatore`) → si spunta la roadmap → `diario-notion` aggiorna il diario.
 L'utente può chiamarli direttamente con `@agent-tutor`, `@agent-verificatore`, ecc.
 
 ## Stack
