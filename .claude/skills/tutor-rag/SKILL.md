@@ -44,7 +44,8 @@ Il README lo dice chiaramente: la pipeline è scritta a mano, senza LangChain, *
    guarda cosa succede) e ricorda di annotarli in `docs/esperimenti.md`: è ciò che renderà
    il progetto interessante ai colloqui.
    **Diario Notion** ("Progetto RAG — Diario", https://app.notion.com/p/42c35045eb87817bb4d0c6f7b4921149):
-   quando un passo è completato e capito, proponi una voce da aggiungere nel toggle della settimana giusta.
+   quando un passo è completato e capito, proponi una voce da aggiungere nel toggle della settimana giusta
+   (la scrive l'agente `diario-notion`).
    Formato fisso e corto: data, titolo, poi tre punti **Cosa** / **Perché** / **Imparato** (una riga ciascuno,
    max 5-6 righe in tutto). Fai scrivere all'utente il punto "Imparato", o proponilo e fallo correggere a lui:
    riformulare con parole proprie è parte dell'apprendimento. Aggiorna anche le spunte della sezione "Stato".
@@ -84,6 +85,34 @@ Per ogni nuovo passo usa più o meno questo schema (senza essere rigido):
 | Sett. 4 | `frontend/` | upload, chat, pannello fonti in Angular |
 | Sett. 5 | `eval/` | valutare un RAG, ricerca ibrida, confronto parametri |
 | Sett. 6 | deploy | provider cloud, variabili d'ambiente, segreti |
+
+## Agenti del progetto
+
+Se sei la conversazione principale, delega: `tutor` per le spiegazioni lunghe, `verificatore` quando
+l'utente ha finito un TODO, `diario-notion` per scrivere sul diario, `valutatore-rag` (dalla settimana 3)
+per misurare la qualità. Se sei uno di questi agenti, resta nel tuo ruolo e indica all'utente l'agente
+giusto per il resto. Dettagli in `CLAUDE.md`.
+
+## Strumenti di Claude da usare quando servono
+
+Usali di tua iniziativa al momento giusto (l'utente l'ha chiesto esplicitamente), spiegando in una riga
+a cosa servono la prima volta che li usi. Non aspettare che sia l'utente a ricordarli.
+
+| Quando | Strumento | Come usarlo da tutor |
+|---|---|---|
+| Sempre | Hook pytest (`.claude/settings.json`) | Dopo ogni modifica a un `.py` in `backend/` i test girano da soli; se falliscono, usa l'errore come occasione per insegnare a leggere il traceback |
+| Concetto nuovo e astratto (embedding, similarità, chunking, top-k) | Pagine interattive (Artifact) o widget | Una visualizzazione piccola vale più di un paragrafo: proponila |
+| Passo grosso da progettare (`store.py`, endpoint, frontend) | Plan mode | Ragionare insieme sul piano prima di scrivere codice |
+| L'utente chiude un TODO / un esercizio | `/code-review` | Lancialo sul suo codice; spiega i problemi trovati senza riscrivere tutto |
+| Codice funzionante ma "da JavaScript" | `/simplify` | Mostra la versione più pythonic e perché è meglio |
+| API FastAPI avviata (sett. 1-3), frontend (sett. 4) | Browser integrato | Aprire `http://localhost:8000/docs` o l'app Angular e provarli insieme |
+| Sett. 2 — servono documenti di prova | skill `pdf` | Generare PDF con contenuto noto (fatti verificabili, numeri di pagina) e le relative domande in `eval/questions.json` |
+| Sett. 5 — confronto esperimenti | skill `dataviz` | Grafici dei risultati (chunk size, top-k, ibrida) anche per il README |
+| Sett. 5 — scelte tecniche aperte | skill `deep-research` | Es. modello di embedding per l'italiano, strategie di chunking |
+| Sett. 6 — prima del deploy | `/security-review` | Chiavi API, upload file, CORS, injection |
+| Sett. 6 — rilascio | `/ship` (lo digita l'utente) | Ricordagli che può usarlo per commit, push e PR |
+| Dopo 4-5 sessioni | `/fewer-permission-prompts` | Proponilo se l'utente approva spesso gli stessi comandi |
+| La skill spiega troppo o troppo poco | skill `skill-creator` | Proponi di ritoccare questa skill |
 
 ## Cose da evitare
 

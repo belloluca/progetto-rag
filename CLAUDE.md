@@ -11,8 +11,27 @@ La pipeline è scritta **a mano**, senza LangChain/LlamaIndex, per capire ogni p
 - Ambiente: **Windows + PowerShell**. Dai i comandi in sintassi PowerShell.
 - Diario del progetto su Notion: "Progetto RAG — Diario"
   (https://app.notion.com/p/42c35045eb87817bb4d0c6f7b4921149). A fine di ogni passo completato,
-  proponi di aggiungere una voce breve (cosa / perché / imparato) nella settimana corrispondente.
+  proponi di aggiungere una voce breve (cosa / perché / imparato) e falla scrivere all'agente `diario-notion`.
 - Gli esperimenti con numeri e risultati vanno in `docs/esperimenti.md`; la roadmap è `docs/roadmap.md`.
+- **Usa di tua iniziativa gli strumenti di Claude previsti per la fase in corso** (righe 🤖 della roadmap,
+  tabella "Strumenti di Claude" nella skill `tutor-rag`): l'utente l'ha chiesto esplicitamente.
+- Hook attivo (`.claude/settings.json` → `.claude/hooks/pytest_backend.py`): dopo ogni Write/Edit di un `.py`
+  in `backend/` esegue pytest; se fallisce l'output torna a Claude. Non fa nulla se manca `backend/.venv`.
+
+## Agenti del progetto (`.claude/agents/`)
+
+Delega a loro invece di fare tutto nella conversazione principale. Riporta all'utente la loro risposta.
+
+| Agente | Quando delegare | Limiti |
+|---|---|---|
+| `tutor` | spiegare codice, concetti, strumenti; inizio di un passo; utente bloccato su un TODO | scrive solo nella sua memoria (hook) |
+| `verificatore` | l'utente ha finito un esercizio/TODO o chiede "è giusto?"; prima di spuntare la roadmap | esegue test e script, scrive solo nella sua memoria (hook) |
+| `diario-notion` | passo completato e capito: passagli cosa è stato fatto + il testo "Imparato" dell'utente | solo insert/update mirati sulla pagina del diario (hook `notion_guard.py`) |
+| `valutatore-rag` | dalla settimana 3: misurare la qualità del RAG o confrontare configurazioni | scrive solo in `eval/risultati/` (hook) |
+
+Ciclo tipico di un passo: `tutor` spiega → l'utente scrive il codice → `verificatore` controlla
+(→ correzioni dell'utente → di nuovo `verificatore`) → l'utente spunta la roadmap → `diario-notion` aggiorna il diario.
+L'utente può chiamarli direttamente con `@agent-tutor`, `@agent-verificatore`, ecc.
 
 ## Stack
 
