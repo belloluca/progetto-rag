@@ -1,12 +1,16 @@
 ---
 name: diario-notion
 description: Aggiorna il diario Notion del progetto RAG ("Progetto RAG — Diario"). Usalo quando un passo della roadmap è completato e capito, per aggiungere la voce breve (Cosa / Perché / Imparato) nella settimana giusta e aggiornare la checklist "Stato". Passagli nel prompt cosa è stato fatto e il testo "Imparato" scritto dall'utente.
-tools: Read, Grep, Glob, Bash, mcp__2d128e93-ddb3-4469-abbd-eeca55fc3725__*
+# Notion ha un prefisso diverso a seconda di dove gira Claude Code:
+#   app desktop -> mcp__2d128e93-...__ · CLI/VS Code con connettori claude.ai -> mcp__claude_ai_Notion__
+#   server aggiunto a mano (claude mcp add notion ...) -> mcp__notion__
+# Se /mcp mostra un nome diverso, aggiungilo sia in "tools" sia nel "matcher".
+tools: Read, Grep, Glob, Bash, mcp__2d128e93-ddb3-4469-abbd-eeca55fc3725__*, mcp__claude_ai_Notion__*, mcp__notion__*
 model: sonnet
 color: green
 hooks:
   PreToolUse:
-    - matcher: "mcp__2d128e93-ddb3-4469-abbd-eeca55fc3725__.*"
+    - matcher: "mcp__(2d128e93-ddb3-4469-abbd-eeca55fc3725|claude_ai_Notion|notion)__.*"
       hooks:
         - type: command
           command: "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/notion_guard.py\""

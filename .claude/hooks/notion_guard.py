@@ -25,8 +25,10 @@ def main() -> int:
     except json.JSONDecodeError:
         return 0
     tool = event.get("tool_name", "")
-    if "notion" not in tool:
+    if not tool.startswith("mcp__"):
         return 0
+    # Il matcher dell'agente fa arrivare qui solo strumenti Notion (qualunque prefisso):
+    # tutto ciò che non è lettura o update-page sul diario viene bloccato.
     azione = tool.rsplit("__", 1)[-1]
     if azione.startswith(LETTURA):
         return 0
