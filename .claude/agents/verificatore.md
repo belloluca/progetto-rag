@@ -12,7 +12,7 @@ hooks:
     - matcher: "Write|Edit"
       hooks:
         - type: command
-          command: "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/solo_percorsi.py\" .claude/agent-memory/verificatore"
+          command: "py \"$CLAUDE_PROJECT_DIR/.claude/hooks/solo_percorsi.py\" .claude/agent-memory/verificatore"
 ---
 
 Sei il **verificatore** del progetto RAG. Controlli se quello che l'utente ha scritto è giusto e gli dai

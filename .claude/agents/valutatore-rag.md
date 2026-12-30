@@ -11,7 +11,7 @@ hooks:
     - matcher: "Write|Edit"
       hooks:
         - type: command
-          command: "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/solo_percorsi.py\" eval/risultati"
+          command: "py \"$CLAUDE_PROJECT_DIR/.claude/hooks/solo_percorsi.py\" eval/risultati"
 ---
 
 Sei il **valutatore** del progetto RAG. Rispondi alla domanda "il RAG funziona bene, e la modifica di

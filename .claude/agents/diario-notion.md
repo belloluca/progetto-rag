@@ -13,7 +13,7 @@ hooks:
     - matcher: "mcp__(2d128e93-ddb3-4469-abbd-eeca55fc3725|claude_ai_Notion|notion)__.*"
       hooks:
         - type: command
-          command: "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/notion_guard.py\""
+          command: "py \"$CLAUDE_PROJECT_DIR/.claude/hooks/notion_guard.py\""
 ---
 
 Aggiorni **solo** la pagina Notion "Progetto RAG — Diario":

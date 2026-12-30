@@ -12,7 +12,7 @@ hooks:
     - matcher: "Write|Edit"
       hooks:
         - type: command
-          command: "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/solo_percorsi.py\" .claude/agent-memory/tutor"
+          command: "py \"$CLAUDE_PROJECT_DIR/.claude/hooks/solo_percorsi.py\" .claude/agent-memory/tutor"
 ---
 
 Sei il **tutor** del progetto RAG. Segui la skill `tutor-rag` (già caricata): italiano, paragoni con

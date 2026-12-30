@@ -31,6 +31,10 @@ Frontend developer junior (Angular). Uso questo progetto per imparare l'AI appli
   tabella "Strumenti di Claude" nella skill `tutor-rag`): l'utente l'ha chiesto esplicitamente.
 - Hook attivo (`.claude/settings.json` → `.claude/hooks/pytest_backend.py`): dopo ogni Write/Edit di un `.py`
   in `backend/` esegue pytest; se fallisce l'output torna a Claude. Non fa nulla se manca `backend/.venv`.
+- Gli hook si lanciano con `py`, non con `python` (su questo PC `python` apre il collegamento al Microsoft Store
+  e l'hook fallisce senza bloccare nulla).
+- Non spostare la shell in `backend/` con `cd`: la memoria degli agenti finirebbe in `backend/.claude/`.
+  Usa una subshell, es. `(cd backend && ...)`.
 
 ## Agenti del progetto (`.claude/agents/`)
 
