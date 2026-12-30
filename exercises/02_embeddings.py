@@ -22,7 +22,10 @@ def embed(text: str) -> list[float]:
     La risposta ha la forma {"embeddings": [[...numeri...]]}
     Suggerimento: httpx.post(url, json=..., timeout=30).json()
     """
-    pass
+    url = f"{OLLAMA_URL}/api/embed"
+    data = httpx.post(url, json={"model":MODEL, "input":text} , timeout=30).json()
+
+    return data["embeddings"][0]
 
 
 def cosine_similarity(a: list[float], b: list[float]) -> float:
@@ -32,7 +35,7 @@ def cosine_similarity(a: list[float], b: list[float]) -> float:
     Con numpy: np.dot(a, b) e np.linalg.norm(a)
     Risultato vicino a 1 = significato simile, vicino a 0 = non correlati.
     """
-    pass
+    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
 
 if __name__ == "__main__":
@@ -48,10 +51,11 @@ if __name__ == "__main__":
     # poi stampa le frasi ordinate dalla più simile alla meno simile,
     # con il punteggio accanto.
 
+    q_vector = embed(question)
+    results = [(cosine_similarity(q_vector, embed(s)), s) for s in sentences]
+    for score, s in sorted(results, reverse=True):
+        print(f"{score:.3f}  {s}")
+
     # TODO 4 (riflessione): la prima frase non contiene la parola "restituire",
     # eppure dovrebbe risultare la più simile. Perché?
     # Scrivi la risposta in docs/esperimenti.md.
-
-    vector = embed(question)
-    if vector:
-        print(f"Dimensioni del vettore: {len(vector)}")

@@ -9,8 +9,8 @@ pytest automatico dopo ogni modifica in `backend/`, diario su Notion a fine di o
 Obiettivo: capire cos'è un embedding e saper creare un'API in Python.
 
 - [ ] Installare Python, Docker Desktop e Ollama
-- [ ] `exercises/01_python_per_js.py` — Python visto da uno sviluppatore JS
-- [ ] `exercises/02_embeddings.py` — primi embedding e similarità coseno
+- [x] `exercises/01_python_per_js.py` — Python visto da uno sviluppatore JS
+- [x] `exercises/02_embeddings.py` — primi embedding e similarità coseno
 - [ ] `exercises/03_fastapi.md` — avviare il backend e aggiungere un endpoint
 - [ ] Annotare in `docs/esperimenti.md` cosa hai osservato
 
